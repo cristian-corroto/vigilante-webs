@@ -9,11 +9,12 @@ import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
-from contenido import comprobar_contenido
+from contenido import NO_REVISADO, comprobar_contenido
 
 API = 'https://api.globalping.io/v1/measurements'
 OPERADORAS = {3352: 'Movistar', 12430: 'Vodafone', 12479: 'Orange', 57269: 'Digi'}
 RECORDATORIO_H = 6          # mientras siga fallando, se vuelve a avisar cada 6 h
+MARGEN_RED_MIN = 30         # si solo falla la red del runner, se espera antes de avisar
 ESTADO = 'estado/estado.json'
 WEBS = os.environ.get('WEBS', 'webs.json')
 TOKEN = os.environ.get('GLOBALPING_TOKEN', '')
@@ -87,6 +88,15 @@ def registrar(estado, clave, fallo, margen_min, ahora):
     return mins, avisar
 
 
+def margen_contenido(web, problemas):
+    """Si las operadoras abren la web y lo único que falla es la conexión desde
+    el runner de GitHub, no es lo que ve un cliente: se espera MARGEN_RED_MIN."""
+    margen = web.get('margen_min', 0)
+    if problemas and all(p.startswith(NO_REVISADO) for p in problemas):
+        return max(margen, MARGEN_RED_MIN)
+    return margen
+
+
 def main():
     webs = json.load(open(WEBS, encoding='utf-8'))
     try:
@@ -123,7 +133,8 @@ def main():
             resumen.append(f'| {n} | sin comprobar (Globalping {motivo}) |')
         if web.get('contenido'):
             problemas = revisar_contenido(web)
-            anotar(f'{n} · contenido', web, '; '.join(problemas) if problemas else None, 'OK')
+            anotar(f'{n} · contenido', {**web, 'margen_min': margen_contenido(web, problemas)},
+                   '; '.join(problemas) if problemas else None, 'OK')
     os.makedirs(os.path.dirname(ESTADO), exist_ok=True)
     json.dump(estado, open(ESTADO, 'w', encoding='utf-8'))
     hora = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')

@@ -38,7 +38,7 @@ Este vigilante cubre los dos: comprueba la web **desde conexiones domésticas** 
 
 - 📡 **Desde España, operadora a operadora.** Sondas de [Globalping](https://globalping.io) en casas reales. Si una web abre en Movistar pero no en Digi, lo dice.
 - 👀 **Como un cliente.** Además de la portada, pide los datos y las fotos que pediría el navegador y comprueba que cada foto es una imagen de verdad.
-- 🤝 **Sin falsas alarmas.** Antes de avisar, dos sondas más confirman el fallo y el contenido se vuelve a revisar a los 30 segundos. Si el servicio de sondas no responde, esa ronda queda «sin comprobar» y no culpa a la web.
+- 🤝 **Sin falsas alarmas.** Antes de avisar, dos sondas más confirman el fallo y el contenido se vuelve a revisar a los 30 segundos. Si el servicio de sondas no responde, esa ronda queda «sin comprobar» y no culpa a la web; si las operadoras abren la web y solo falla la conexión desde GitHub, espera 30 minutos antes de avisar.
 - ⏱️ **Avisos con criterio.** Cada web tiene su margen: una tienda avisa al primer fallo, un blog tras 2 horas. Mientras siga caída, recuerda cada 6 horas, sin llenar la bandeja.
 - 💸 **0 € al mes.** GitHub Actions, un Worker de Cloudflare y sondas gratuitas. Sin servidores, sin base de datos y sin dependencias de Python.
 
@@ -129,7 +129,7 @@ En el repositorio hay una completa para la web de un fotógrafo: recorre cada se
 
 ## Pruebas
 
-16 pruebas sin red, con Globalping y las webs simuladas. Cubren cuándo se avisa (margen, recordatorio y recuperación), la segunda opinión entre sondas, el bloqueo de una sola operadora, la validación de imágenes y el reintento del contenido. Se ejecutan en cada cambio con GitHub Actions.
+18 pruebas sin red, con Globalping y las webs simuladas. Cubren cuándo se avisa (margen, recordatorio y recuperación), la segunda opinión entre sondas, el bloqueo de una sola operadora, la validación de imágenes y el reintento del contenido. Se ejecutan en cada cambio con GitHub Actions.
 
 ```bash
 python -m unittest discover -s pruebas -v

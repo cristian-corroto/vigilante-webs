@@ -93,6 +93,7 @@ def jothanph(base):
 
 
 COMPROBACIONES = {'jothanph': jothanph}
+NO_REVISADO = 'no se pudo revisar el contenido'   # fallo de red desde el runner, no de la web
 
 
 def comprobar_contenido(web):
@@ -104,4 +105,4 @@ def comprobar_contenido(web):
     try:
         return COMPROBACIONES[nombre](web['url'])
     except (urllib.error.URLError, OSError) as e:
-        return [f'no se pudo revisar el contenido: {e}']
+        return [f'{NO_REVISADO}: {e}']

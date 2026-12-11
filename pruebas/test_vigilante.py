@@ -109,6 +109,17 @@ class Imagenes(unittest.TestCase):
 
 class Contenido(unittest.TestCase):
 
+    def test_corte_de_red_del_runner_espera_antes_de_avisar(self):
+        web = {'margen_min': 0}
+        corte = [contenido.NO_REVISADO + ': <urlopen error timed out>']
+        self.assertEqual(vigilar.margen_contenido(web, corte), vigilar.MARGEN_RED_MIN)
+        self.assertEqual(vigilar.margen_contenido({'margen_min': 120}, corte), 120)
+
+    def test_contenido_roto_avisa_con_el_margen_de_la_web(self):
+        self.assertEqual(vigilar.margen_contenido({'margen_min': 0}, ['el portfolio no muestra fotos']), 0)
+        mezcla = [contenido.NO_REVISADO + ': timeout', 'foto rota']
+        self.assertEqual(vigilar.margen_contenido({'margen_min': 0}, mezcla), 0)
+
     def test_web_sin_comprobacion_de_contenido(self):
         self.assertEqual(contenido.comprobar_contenido({'url': 'https://ejemplo.es/'}), [])
 
