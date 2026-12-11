@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="comun.css">
+<style>
+#lienzo{width:1280px;height:640px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 520px;gap:56px;padding:76px 72px 64px 80px;align-items:center}
+.eye{font-size:17px;letter-spacing:.2em;color:var(--acc);font-weight:500;display:flex;align-items:center;gap:12px}
+.eye i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(61,220,132,.15)}
+h1{font-size:66px;line-height:1.02;font-weight:800;font-variation-settings:'wdth' 74;margin:26px 0 24px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--acc)}
+p.sub{font-size:24px;line-height:1.45;color:var(--mute);max-width:600px}
+.chips{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.chips span{font-size:15px;padding:8px 13px;border:1px solid var(--line2);border-radius:6px;color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.cab b{color:var(--tx);font-weight:500}
+.fila{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);font-size:16px}
+.fila .n{font-family:'Archivo';font-size:19px;font-weight:600}
+.fila .n small{display:block;font-family:'Geist Mono';font-size:13px;color:var(--mute);font-weight:400;margin-top:3px}
+.ok{color:var(--acc)} .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-left:4px}
+.sep{padding:11px 20px 9px;font-size:12.5px;letter-spacing:.16em;color:var(--mute);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.pie{display:flex;justify-content:space-between;padding:15px 20px;font-size:14px;color:var(--mute)}
+.pie .ok{font-weight:500}
+</style></head><body>
+<div id="lienzo" class="puntos">
+  <div>
+    <div class="eye mono"><i></i>VIGILANTE DE WEBS</div>
+    <h1>Que la web responda<br>no significa que <em>funcione</em>.</h1>
+    <p class="sub">Revisa cada 15 minutos que tus webs abren desde Movistar, Vodafone, Orange y Digi, y que el cliente ve lo importante. Si algo falla, te avisa por correo.</p>
+    <div class="chips mono"><span>Python</span><span>GitHub Actions</span><span>Globalping</span><span>0 € / mes</span></div>
+  </div>
+  <div class="panel mono">
+    <div class="cab"><b>Vigilar webs</b><span>cada 15 min · UTC</span></div>
+    <div class="sep">DESDE CONEXIONES DOMÉSTICAS EN ESPAÑA</div>
+    <div class="fila"><span class="dot"></span><span class="n">Movistar</span><span class="ok">HTTP 200</span></div>
+    <div class="fila"><span class="dot"></span><span class="n">Vodafone</span><span class="ok">HTTP 200</span></div>
+    <div class="fila"><span class="dot"></span><span class="n">Orange</span><span class="ok">HTTP 200</span></div>
+    <div class="fila"><span class="dot"></span><span class="n">Digi</span><span class="ok">HTTP 200</span></div>
+    <div class="sep">COMO UN CLIENTE</div>
+    <div class="fila"><span class="dot"></span><span class="n">Contenido<small>listas de fotos · imágenes reales</small></span><span class="ok">OK</span></div>
+    <div class="pie"><span>reintento antes de avisar</span><span class="ok">● todo en orden</span></div>
+  </div>
+</div></body></html>

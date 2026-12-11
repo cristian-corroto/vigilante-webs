@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600;62..125,800&family=Geist+Mono:wght@400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080c;--panel:#12151e;--line:rgba(238,241,247,.14);--line2:rgba(238,241,247,.24);--tx:#eef1f7;--mute:#9aa3b8;--acc:#3ddc84;--bad:#ff6b6b;--warn:#ffc35c}
+.claro{--bg:#ffffff;--panel:#f5f7fa;--line:rgba(16,20,30,.12);--line2:rgba(16,20,30,.22);--tx:#11151f;--mute:#5b6478;--acc:#16a35a;--bad:#d64545;--warn:#b7791f}
+body{background:var(--bg);color:var(--tx);font-family:'Archivo',sans-serif}
+.mono{font-family:'Geist Mono',monospace}
+.puntos{background-image:radial-gradient(circle,rgba(238,241,247,.07) 1px,transparent 1.2px);background-size:24px 24px}
+.claro .puntos{background-image:radial-gradient(circle,rgba(16,20,30,.07) 1px,transparent 1.2px)}

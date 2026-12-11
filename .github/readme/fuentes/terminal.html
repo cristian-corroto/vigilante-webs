@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="comun.css">
+<style>
+#lienzo{width:1240px;padding:40px;background:var(--bg)}
+.ven{background:#0d1017;border:1px solid var(--line2);border-radius:12px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#2a2f3b}
+.bar span{margin-left:12px;font-family:'Geist Mono';font-size:13.5px;color:var(--mute)}
+pre{font-family:'Geist Mono',monospace;font-size:15px;line-height:1.6;color:#cfd5e2;padding:22px 26px 26px;white-space:pre}
+.pr{color:var(--acc)}.ok{color:var(--acc)}.bad{color:var(--bad)}.warn{color:var(--warn)}.web{color:#eef1f7;font-weight:600}.mu{color:#6c7489}
+</style></head><body><div id="lienzo" class="puntos"><div class="ven"><div class="bar"><i></i><i></i><i></i><span>vigilante-webs — ejecución real</span></div><pre><span class="pr">$</span> WEBS=demo.json python vigilar.py
+<span class="web">· Portfolio</span>
+<span class="ok">   Portfolio: OK en 4 operadoras</span>
+<span class="web">· Web de prueba rota</span>
+   Movistar (Sevilla):<span class="bad"> HTTP 503</span>
+   Vodafone (Santander):<span class="bad"> HTTP 503</span>
+   Orange (Madrid):<span class="bad"> HTTP 503</span>
+   Digi (Madrid):<span class="bad"> HTTP 503</span>
+   Movistar (Badalona):<span class="bad"> HTTP 503</span>
+   Movistar (Figueres):<span class="bad"> HTTP 503</span>
+   Vodafone (Sevilla):<span class="bad"> HTTP 503</span>
+   Vodafone (Santander):<span class="bad"> HTTP 503</span>
+   Orange (Madrid):<span class="bad"> HTTP 503</span>
+   Orange (Barcelona):<span class="bad"> HTTP 503</span>
+   Digi (Madrid):<span class="bad"> HTTP 503</span>
+   Digi (Barcelona):<span class="bad"> HTTP 503</span>
+<span class="warn">   Web de prueba rota: no abre en Movistar, Vodafone, Orange, Digi desde hace 0 min (https://httpbin.org/status/503)</span>
+
+<span class="warn">AVISO:</span>
+<span class="warn">Web de prueba rota: no abre en Movistar, Vodafone, Orange, Digi desde hace 0 min (https://httpbin.org/status/503)</span>
+<span class="pr">$</span> echo $?
+<span class="bad">1</span>   <span class="mu"># la tarea falla → GitHub envía el correo</span></pre></div></div></body></html>

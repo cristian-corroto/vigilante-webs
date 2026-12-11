@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="comun.css">
+<style>
+#lienzo{width:1600px;padding:56px 64px 52px;background-color:var(--bg)}
+.rejilla{display:grid;grid-template-columns:272px 56px 272px 56px 1fr 56px 330px;height:580px;align-items:center}
+.paso{font-family:'Geist Mono';font-size:14px;letter-spacing:.18em;color:var(--acc);margin-bottom:14px;font-weight:500}
+.caja{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:24px 24px 22px}
+.caja h3{font-size:25px;font-weight:600;line-height:1.15;margin-bottom:10px}
+.caja p{font-size:16.5px;line-height:1.5;color:var(--mute)}
+.fija{height:268px;display:flex;flex-direction:column;align-items:flex-start}.fija .tag{margin-top:auto!important}
+.caja .tag{white-space:nowrap;display:inline-block;margin-top:14px;font-family:'Geist Mono';font-size:13.5px;color:var(--tx);border:1px solid var(--line2);border-radius:5px;padding:5px 9px}
+.caja .reint{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line2);font-family:'Geist Mono';font-size:14px;color:var(--mute)}
+.caja .reint b{color:var(--warn);font-weight:500}
+.col5{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.col5 .caja{height:268px}
+.flecha{width:56px;height:580px;display:block}
+.flecha path,.flecha line{stroke:var(--mute);stroke-width:2;fill:none}
+.flecha polygon{fill:var(--mute)}
+.aviso{display:flex;flex-direction:column;gap:0}
+.aviso .acc{background:rgba(61,220,132,.10);border:2px solid var(--acc);border-radius:10px;padding:20px 22px}
+.claro .aviso .acc{background:rgba(22,163,90,.08)}
+.aviso .acc h3{color:var(--acc);font-size:25px;font-weight:600;margin-bottom:6px}
+.aviso .acc p{font-size:16.5px;line-height:1.5;color:var(--mute)}
+.abajo{height:46px;display:flex;justify-content:center}
+.abajo svg{width:20px;height:46px}
+.abajo line{stroke:var(--acc);stroke-width:2}.abajo polygon{fill:var(--acc)}
+.leyenda{display:flex;justify-content:space-between;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-family:'Geist Mono';font-size:14.5px;color:var(--mute);letter-spacing:.04em}
+.leyenda b{color:var(--tx);font-weight:500}
+</style></head><body>
+<div id="lienzo" class="puntos">
+ <div class="rejilla">
+  <div><div class="paso">1 · RELOJ</div>
+   <div class="caja fija"><h3>Cada 15 minutos, a su hora</h3><p>Un Cron Trigger de Cloudflare Workers lanza la tarea en GitHub.</p><span class="tag">respaldo: cron de GitHub</span></div></div>
+  <svg class="flecha" viewBox="0 0 56 580"><line x1="4" y1="320" x2="44" y2="320"/><polygon points="44,314 54,320 44,326"/></svg>
+  <div><div class="paso">2 · EJECUCIÓN</div>
+   <div class="caja fija"><h3>GitHub Actions</h3><p><span class="mono">vigilar.py</span> lee <span class="mono">webs.json</span>: cada web con su dirección y su margen de aviso.</p><span class="tag">Python · 0 dependencias</span></div></div>
+  <svg class="flecha" viewBox="0 0 56 580"><path d="M4 320 H22 Q28 320 28 314 V140 Q28 134 34 134 H44"/><path d="M22 320 Q28 320 28 326 V440 Q28 446 34 446 H44"/><polygon points="44,128 54,134 44,140"/><polygon points="44,440 54,446 44,452"/></svg>
+  <div class="col5">
+   <div class="caja"><div class="paso" style="margin-bottom:10px">3A · ¿ABRE DESDE ESPAÑA?</div><h3>Desde casas de Movistar, Vodafone, Orange y Digi</h3><p>Sondas de Globalping en conexiones domésticas. Detecta caídas y bloqueos que afectan a una sola operadora.</p><div class="reint"><b>si falla</b> → lo confirman 2 sondas más</div></div>
+   <div class="caja"><div class="paso" style="margin-bottom:10px">3B · ¿SE VE LO IMPORTANTE?</div><h3>Como lo vería un cliente</h3><p>Pide lo mismo que el navegador: datos, fotos y respuestas comprimidas. Una foto solo vale si es una imagen de verdad.</p><div class="reint"><b>si falla</b> → se repite a los 30 s</div></div>
+  </div>
+  <svg class="flecha" viewBox="0 0 56 580"><path d="M4 134 H22 Q28 134 28 140 V213 Q28 219 34 219 H44"/><path d="M4 446 H22 Q28 446 28 440 V225 Q28 219 34 219"/><polygon points="44,213 54,219 44,225"/></svg>
+  <div class="aviso"><div class="paso">4 · AVISO</div>
+   <div class="caja"><h3>¿Supera su margen?</h3><p>Guarda desde cuándo falla cada web. Una tienda puede avisar al momento; un blog, tras 2 horas.</p></div>
+   <div class="abajo"><svg viewBox="0 0 20 46"><line x1="10" y1="4" x2="10" y2="34"/><polygon points="4,34 10,44 16,34"/></svg></div>
+   <div class="acc"><h3>Correo de GitHub</h3><p>La tarea falla y GitHub avisa. Mientras siga fallando, recuerda cada 6 horas.</p></div>
+  </div>
+ </div>
+ <div class="leyenda"><span><b>webs.json</b> · qué vigilar</span><span><b>contenido.py</b> · qué debe verse</span><span><b>caché de Actions</b> · estado entre ejecuciones</span><span><b>0 €</b> · sin servidores ni suscripciones</span></div>
+</div></body></html>
