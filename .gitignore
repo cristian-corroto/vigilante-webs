@@ -1,2 +1,4 @@
 estado/
 __pycache__/
+reloj/.wrangler/
+reloj/node_modules/

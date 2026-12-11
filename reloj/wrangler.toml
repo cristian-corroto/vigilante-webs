@@ -1,0 +1,15 @@
+# Despliegue: npx wrangler deploy   (desde esta carpeta)
+# Secreto:    npx wrangler secret put GITHUB_TOKEN
+#   token «fine-grained» limitado a este repositorio, con permiso Actions: lectura y escritura
+name = "vigilante-webs-reloj"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false          # sin dirección pública: solo se ejecuta por el cron
+
+[triggers]
+crons = ["7,22,37,52 * * * *"]   # cada 15 minutos (UTC)
+
+[vars]
+REPO = "cristian-corroto/vigilante-webs"
+WORKFLOW = "vigilar.yml"
+RAMA = "main"
