@@ -7,7 +7,7 @@ export default {
     const r = await fetch(url, {
       method: 'POST',
       headers: {
-        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        authorization: `Bearer ${env.GITHUB_TOKEN.trim()}`,   // sin saltos de línea sobrantes
         accept: 'application/vnd.github+json',
         'x-github-api-version': '2022-11-28',
         'user-agent': 'vigilante-webs-reloj',
