@@ -15,6 +15,7 @@ API = 'https://api.globalping.io/v1/measurements'
 OPERADORAS = {3352: 'Movistar', 12430: 'Vodafone', 12479: 'Orange', 57269: 'Digi'}
 RECORDATORIO_H = 6          # mientras siga fallando, se vuelve a avisar cada 6 h
 ESTADO = 'estado/estado.json'
+WEBS = os.environ.get('WEBS', 'webs.json')
 TOKEN = os.environ.get('GLOBALPING_TOKEN', '')
 
 
@@ -46,7 +47,9 @@ def medir(url, asns, sondas=1):
         ok = x.get('status') == 'finished' and 200 <= (x.get('statusCode') or 0) < 400
         res[asn] = res.get(asn, False) or ok   # basta una sonda que abra
         if not ok:
-            print(f"   {OPERADORAS.get(asn, asn)} ({r['probe'].get('city')}): {x.get('statusCode') or x.get('status')} {(x.get('rawOutput') or '')[:120]!r}")
+            motivo = f"HTTP {x['statusCode']}" if x.get('statusCode') else \
+                f"{x.get('status')}: {(x.get('rawOutput') or '').strip()[:100]}"
+            print(f"   {OPERADORAS.get(asn, asn)} ({r['probe'].get('city')}): {motivo}")
     return res
 
 
@@ -68,8 +71,24 @@ def revisar_contenido(web):
     return problemas
 
 
+def registrar(estado, clave, fallo, margen_min, ahora):
+    """Lleva la cuenta de cada fallo (desde cuándo y último aviso).
+
+    Devuelve los minutos que lleva fallando (None si está bien) y si toca avisar:
+    solo cuando supera su margen y, mientras siga fallando, cada RECORDATORIO_H."""
+    if not fallo:
+        estado.pop(clave, None)
+        return None, False
+    e = estado.setdefault(clave, {'desde': ahora, 'avisado': 0})
+    mins = (ahora - e['desde']) / 60
+    avisar = mins >= margen_min and ahora - e['avisado'] >= RECORDATORIO_H * 3600
+    if avisar:
+        e['avisado'] = ahora
+    return mins, avisar
+
+
 def main():
-    webs = json.load(open('webs.json', encoding='utf-8'))
+    webs = json.load(open(WEBS, encoding='utf-8'))
     try:
         estado = json.load(open(ESTADO, encoding='utf-8'))
     except (OSError, ValueError):
@@ -78,20 +97,17 @@ def main():
     avisos, resumen = [], ['| Web | Estado |', '|---|---|']
 
     def anotar(clave, web, fallo, ok_texto):
-        """Lleva la cuenta de cada fallo (desde cuándo, último aviso) y decide si avisar."""
-        if not fallo:
-            if clave in estado:
-                print(f'   {clave}: recuperada')
-            estado.pop(clave, None)
+        if not fallo and clave in estado:
+            print(f'   {clave}: recuperada')
+        mins, avisar = registrar(estado, clave, fallo, web.get('margen_min', 0), ahora)
+        if mins is None:
+            print(f'   {clave}: {ok_texto}')
             resumen.append(f'| {clave} | {ok_texto} |')
             return
-        e = estado.setdefault(clave, {'desde': ahora, 'avisado': 0})
-        mins = (ahora - e['desde']) / 60
         texto = f"{clave}: {fallo} desde hace {mins:.0f} min ({web['url']})"
         resumen.append(f'| {clave} | **{fallo}** ({mins:.0f} min) |')
         print('   ' + texto)
-        if mins >= web.get('margen_min', 0) and ahora - e['avisado'] >= RECORDATORIO_H * 3600:
-            e['avisado'] = ahora
+        if avisar:
             avisos.append(texto)
 
     for web in webs:
@@ -100,13 +116,14 @@ def main():
         try:
             fallan, sin_sonda = comprobar(web)
             nota = f" (sin sonda en {', '.join(sin_sonda)})" if sin_sonda else ''
-            anotar(n, web, f"no abre en {', '.join(fallan)}" if fallan else None, f'OK{nota}')
-        except urllib.error.HTTPError as e:
-            print(f'   Globalping no disponible ({e.code}); se reintenta en la próxima')
-            resumen.append(f'| {n} | sin comprobar (Globalping {e.code}) |')
+            anotar(n, web, f"no abre en {', '.join(fallan)}" if fallan else None, f'OK en {len(OPERADORAS) - len(sin_sonda)} operadoras{nota}')
+        except (urllib.error.URLError, TimeoutError) as e:   # fallo de Globalping, no de la web
+            motivo = getattr(e, 'code', None) or type(e).__name__
+            print(f'   Globalping no disponible ({motivo}); se reintenta en la próxima')
+            resumen.append(f'| {n} | sin comprobar (Globalping {motivo}) |')
         if web.get('contenido'):
             problemas = revisar_contenido(web)
-            anotar(f'{n} · fotos', web, '; '.join(problemas) if problemas else None, 'OK (sesiones y portfolio)')
+            anotar(f'{n} · contenido', web, '; '.join(problemas) if problemas else None, 'OK')
     os.makedirs(os.path.dirname(ESTADO), exist_ok=True)
     json.dump(estado, open(ESTADO, 'w', encoding='utf-8'))
     hora = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
