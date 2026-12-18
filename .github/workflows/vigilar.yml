@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        id: checkout
       - uses: actions/cache/restore@v4
         with:
           path: estado
@@ -22,13 +23,13 @@ jobs:
         env:
           GLOBALPING_TOKEN: ${{ secrets.GLOBALPING_TOKEN }}
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'
         with:
           path: estado
           key: estado-${{ github.run_id }}
       # GitHub pausa las tareas programadas de un repo sin actividad en 60 días
       - name: Mantener activo
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'
         run: |
           if [ -z "$(git log -1 --since='30 days ago' --format=%H)" ]; then
             date -u +%F > activo.txt
